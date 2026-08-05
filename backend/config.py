@@ -10,6 +10,7 @@ class Settings(BaseSettings):
         "https://employee-salary-management-ten.vercel.app"
     )
     cors_origin_regex: str = r"https://.*\.vercel\.app"
+    auto_seed_if_empty: bool = True
     log_level: str = "INFO"
 
     @property

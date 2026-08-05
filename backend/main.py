@@ -9,7 +9,9 @@ from pydantic import ValidationError
 
 from backend.api import analytics, employees
 from backend.config import settings
-from backend.database.session import init_db
+from backend.database.session import SessionLocal, init_db
+from backend.models.employee import Employee
+from backend.seed.seed_employees import seed
 
 logging.basicConfig(
     level=getattr(logging, settings.log_level.upper(), logging.INFO),
@@ -22,6 +24,18 @@ logger = logging.getLogger(__name__)
 async def lifespan(_: FastAPI):
     init_db()
     logger.info("Database initialized")
+    if settings.auto_seed_if_empty:
+        db = SessionLocal()
+        try:
+            count = db.query(Employee).count()
+            if count == 0:
+                logger.info("No employees found — seeding 10,000 records")
+                seed(db, replace=False)
+                logger.info("Seed completed")
+            else:
+                logger.info("Employee count: %s", count)
+        finally:
+            db.close()
     yield
 
 
