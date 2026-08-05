@@ -8,6 +8,6 @@ services:
       - key: PYTHON_VERSION
         value: "3.12.0"
       - key: CORS_ORIGINS
-        sync: false
+        value: "https://employee-salary-management-ten.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
       - key: DATABASE_URL
         value: sqlite:///./employee_salary.db

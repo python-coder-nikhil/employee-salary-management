@@ -21,7 +21,9 @@ PYTHONPATH=. uvicorn backend.main:app --host 0.0.0.0 --port $PORT
 | Variable | Example |
 |----------|---------|
 | `DATABASE_URL` | `sqlite:///./employee_salary.db` |
-| `CORS_ORIGINS` | `https://your-frontend.vercel.app` |
+| `CORS_ORIGINS` | `https://employee-salary-management-ten.vercel.app,http://localhost:5173` |
+
+The API also allows any `https://*.vercel.app` origin via regex, so preview deployments work without env changes.
 
 6. After first deploy, seed once (Render shell or one-off job):
 

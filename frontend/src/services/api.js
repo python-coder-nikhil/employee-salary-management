@@ -1,20 +1,32 @@
 import axios from 'axios'
 
+const rawBase = import.meta.env.VITE_API_URL || '/api'
+const baseURL = String(rawBase).replace(/\/$/, '')
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
   headers: { 'Content-Type': 'application/json' },
+  timeout: 60000,
 })
 
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message =
-      error.response?.data?.detail ||
-      error.message ||
-      'Something went wrong'
-    return Promise.reject(
-      typeof message === 'string' ? new Error(message) : new Error(JSON.stringify(message)),
-    )
+    let message = 'Something went wrong'
+    if (error.code === 'ECONNABORTED') {
+      message = 'Request timed out. The API may be waking up — try again in a moment.'
+    } else if (error.message === 'Network Error') {
+      message =
+        'Network error. Check that the API is running and CORS allows this site.'
+    } else if (error.response?.data?.detail) {
+      message =
+        typeof error.response.data.detail === 'string'
+          ? error.response.data.detail
+          : JSON.stringify(error.response.data.detail)
+    } else if (error.message) {
+      message = error.message
+    }
+    return Promise.reject(new Error(message))
   },
 )
 
