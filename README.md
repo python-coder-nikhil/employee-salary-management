@@ -5,9 +5,10 @@ HR-facing web app for an organization with ~10,000 employees. Helps an HR manage
 ## Live demo
 
 - **Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/1yB5c5W3YkECSQV2NMnTCw7MPcf2z2IvY/view?usp=sharing)
+- **Live UI:** https://employee-salary-management-ten.vercel.app
+- **Live API:** https://employee-salary-management-bm04.onrender.com
+- **API docs:** https://employee-salary-management-bm04.onrender.com/docs
 - **Repository:** https://github.com/python-coder-nikhil/employee-salary-management
-
-Run locally with the Quick start below. Cloud deploy steps (Render + Vercel) are in [docs/deployment.md](docs/deployment.md).
 
 ## Stack
 
