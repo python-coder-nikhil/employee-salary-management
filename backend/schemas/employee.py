@@ -11,7 +11,8 @@ class EmployeeBase(BaseModel):
     country: str = Field(..., min_length=2, max_length=100)
     department: str = Field(..., min_length=2, max_length=100)
     designation: str = Field(..., min_length=2, max_length=150)
-    salary: float = Field(..., gt=0, le=10_000_000)
+    # High ceiling supports local currencies (e.g. JPY) without FX conversion
+    salary: float = Field(..., gt=0, le=100_000_000)
     currency: str = Field(default="USD", min_length=3, max_length=3)
     joining_date: date
 
@@ -37,7 +38,7 @@ class EmployeeUpdate(BaseModel):
     country: Optional[str] = Field(default=None, min_length=2, max_length=100)
     department: Optional[str] = Field(default=None, min_length=2, max_length=100)
     designation: Optional[str] = Field(default=None, min_length=2, max_length=150)
-    salary: Optional[float] = Field(default=None, gt=0, le=10_000_000)
+    salary: Optional[float] = Field(default=None, gt=0, le=100_000_000)
     currency: Optional[str] = Field(default=None, min_length=3, max_length=3)
     joining_date: Optional[date] = None
 
