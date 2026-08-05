@@ -6,6 +6,8 @@ __pycache__/
 venv/
 .env
 *.db
+*.db-shm
+*.db-wal
 .pytest_cache/
 .coverage
 htmlcov/
@@ -26,3 +28,9 @@ frontend/dist/
 
 # Logs
 *.log
+
+# Media (share demo video via Drive/Loom — keep repo lean)
+*.mov
+*.mp4
+*.webm
+demo_video.mov
