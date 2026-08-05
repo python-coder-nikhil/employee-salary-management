@@ -4,11 +4,10 @@ HR-facing web app for an organization with ~10,000 employees. Helps an HR manage
 
 ## Live demo
 
-- **Demo video:** [Add your Loom / Google Drive link here after upload]
-- **API:** [Add Render URL after deploy]
-- **UI:** [Add Vercel URL after deploy]
+- **Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/1yB5c5W3YkECSQV2NMnTCw7MPcf2z2IvY/view?usp=sharing)
+- **Repository:** https://github.com/python-coder-nikhil/employee-salary-management
 
-> Local demo works today. Deploy steps are in [docs/deployment.md](docs/deployment.md).
+Run locally with the Quick start below. Cloud deploy steps (Render + Vercel) are in [docs/deployment.md](docs/deployment.md).
 
 ## Stack
 
