@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Alert, Box, Paper, Typography } from '@mui/material'
+import { Alert, Box, Paper } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import EmployeeForm from '../components/EmployeeForm'
+import PageHeader from '../components/PageHeader'
 import { useCreateEmployee } from '../hooks/useEmployees'
 
 export default function EmployeeCreatePage() {
@@ -20,21 +21,22 @@ export default function EmployeeCreatePage() {
   }
 
   return (
-    <Box sx={{ maxWidth: 800 }}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }} gutterBottom>
-        Add employee
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 3 }}>
-        Create a new employee record.
-      </Typography>
+    <Box sx={{ maxWidth: 820 }}>
+      <PageHeader title="Add employee" subtitle="Create a new employee compensation record." />
       {error ? (
-        <Alert severity="error" sx={{ mb: 2 }}>
+        <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>
           {error}
         </Alert>
       ) : null}
       <Paper
         elevation={0}
-        sx={{ p: 3, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}
+        sx={{
+          p: 3,
+          border: '1px solid',
+          borderColor: 'divider',
+          borderRadius: 2.5,
+          bgcolor: 'rgba(255,255,255,0.92)',
+        }}
       >
         <EmployeeForm
           onSubmit={handleSubmit}

@@ -1,4 +1,4 @@
-import { CssBaseline, ThemeProvider, createTheme } from '@mui/material'
+import { CssBaseline, ThemeProvider, createTheme, alpha } from '@mui/material'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
@@ -13,15 +13,54 @@ import EmployeesPage from './pages/EmployeesPage'
 const theme = createTheme({
   palette: {
     mode: 'light',
-    primary: { main: '#0f766e' },
-    secondary: { main: '#1d4ed8' },
-    background: { default: '#f7f8fa', paper: '#ffffff' },
+    primary: { main: '#0d9488', dark: '#0f766e', light: '#2dd4bf', contrastText: '#fff' },
+    secondary: { main: '#334155' },
+    background: { default: '#eef2f6', paper: '#ffffff' },
+    divider: 'rgba(15, 23, 42, 0.08)',
+    text: { primary: '#0f172a', secondary: '#64748b' },
   },
   typography: {
-    fontFamily: '"IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif',
-    h4: { letterSpacing: '-0.02em' },
+    fontFamily: '"DM Sans", "Segoe UI", Helvetica, Arial, sans-serif',
+    h4: { fontWeight: 700, letterSpacing: '-0.03em' },
+    h6: { fontWeight: 600, letterSpacing: '-0.02em' },
+    button: { textTransform: 'none', fontWeight: 600 },
   },
-  shape: { borderRadius: 10 },
+  shape: { borderRadius: 12 },
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          backgroundImage:
+            'radial-gradient(ellipse 80% 50% at 0% -20%, rgba(13, 148, 136, 0.12), transparent), radial-gradient(ellipse 60% 40% at 100% 0%, rgba(51, 65, 85, 0.06), transparent)',
+          backgroundAttachment: 'fixed',
+        },
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: { borderRadius: 10, boxShadow: 'none' },
+        contained: {
+          '&:hover': { boxShadow: 'none' },
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: 'none',
+        },
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        head: {
+          fontWeight: 600,
+          color: '#475569',
+          backgroundColor: alpha('#f1f5f9', 0.95),
+        },
+      },
+    },
+  },
 })
 
 const queryClient = new QueryClient({

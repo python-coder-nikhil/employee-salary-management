@@ -175,8 +175,14 @@ export default function EmployeeForm({ initialValues, onSubmit, submitting, subm
           />
         </Grid>
       </Grid>
-      <Stack direction="row" justifyContent="flex-end" sx={{ mt: 3 }}>
-        <Button type="submit" variant="contained" disabled={submitting}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }}>
+        <Button
+          type="submit"
+          variant="contained"
+          disabled={submitting}
+          fullWidth
+          sx={{ width: { sm: 'auto' }, alignSelf: { sm: 'flex-end' }, ml: { sm: 'auto' } }}
+        >
           {submitting ? 'Saving…' : submitLabel}
         </Button>
       </Stack>

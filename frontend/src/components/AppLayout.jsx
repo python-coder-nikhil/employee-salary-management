@@ -2,11 +2,11 @@ import {
   AppBar,
   Box,
   Button,
-  Container,
   Drawer,
   IconButton,
   List,
   ListItemButton,
+  ListItemIcon,
   ListItemText,
   Toolbar,
   Typography,
@@ -14,24 +14,28 @@ import {
   useTheme,
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
+import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined'
+import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined'
+import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined'
+import ChatBubbleOutlineOutlinedIcon from '@mui/icons-material/ChatBubbleOutlineOutlined'
+import AddIcon from '@mui/icons-material/Add'
 import { useState } from 'react'
 import { Link as RouterLink, Outlet, useLocation } from 'react-router-dom'
 
+const DRAWER_WIDTH = 248
+
 const NAV = [
-  { label: 'Dashboard', path: '/' },
-  { label: 'Employees', path: '/employees' },
-  { label: 'Salary Insights', path: '/analytics' },
-  { label: 'Ask HR Questions', path: '/ask' },
+  { label: 'Dashboard', path: '/', icon: <DashboardOutlinedIcon fontSize="small" /> },
+  { label: 'Employees', path: '/employees', icon: <GroupsOutlinedIcon fontSize="small" /> },
+  { label: 'Salary Insights', path: '/analytics', icon: <InsightsOutlinedIcon fontSize="small" /> },
+  { label: 'Ask HR Questions', path: '/ask', icon: <ChatBubbleOutlineOutlinedIcon fontSize="small" /> },
 ]
 
-export default function AppLayout() {
+function NavList({ onNavigate }) {
   const location = useLocation()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
-  const [open, setOpen] = useState(false)
 
-  const navItems = (
-    <List sx={{ display: { md: 'flex' }, gap: 0.5, py: { md: 0 } }}>
+  return (
+    <List sx={{ px: 1.5, py: 1 }}>
       {NAV.map((item) => {
         const selected =
           item.path === '/'
@@ -43,18 +47,24 @@ export default function AppLayout() {
             component={RouterLink}
             to={item.path}
             selected={selected}
-            onClick={() => setOpen(false)}
+            onClick={onNavigate}
             sx={{
-              borderRadius: 1.5,
-              px: 1.5,
-              minHeight: 40,
+              borderRadius: 2,
+              mb: 0.5,
+              py: 1.1,
+              minHeight: 44,
               '&.Mui-selected': {
                 bgcolor: 'primary.main',
                 color: 'primary.contrastText',
+                '& .MuiListItemIcon-root': { color: 'inherit' },
                 '&:hover': { bgcolor: 'primary.dark' },
               },
+              '&:hover': { bgcolor: 'action.hover' },
             }}
           >
+            <ListItemIcon sx={{ minWidth: 36, color: selected ? 'inherit' : 'text.secondary' }}>
+              {item.icon}
+            </ListItemIcon>
             <ListItemText
               primary={item.label}
               primaryTypographyProps={{ fontSize: 14, fontWeight: selected ? 600 : 500 }}
@@ -64,57 +74,183 @@ export default function AppLayout() {
       })}
     </List>
   )
+}
+
+export default function AppLayout() {
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
+  const isPhone = useMediaQuery(theme.breakpoints.down('sm'))
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  const brand = (
+    <Box sx={{ px: 2.5, py: 2.5, display: 'flex', alignItems: 'center', gap: 1.25 }}>
+      <Box
+        sx={{
+          width: 34,
+          height: 34,
+          borderRadius: 1.5,
+          bgcolor: 'primary.main',
+          color: '#fff',
+          display: 'grid',
+          placeItems: 'center',
+          fontWeight: 800,
+          fontSize: 14,
+          letterSpacing: '-0.04em',
+        }}
+      >
+        C
+      </Box>
+      <Box>
+        <Typography sx={{ fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.03em' }}>
+          CompasHR
+        </Typography>
+        <Typography variant="caption" color="text.secondary">
+          Salary management
+        </Typography>
+      </Box>
+    </Box>
+  )
+
+  const drawer = (
+    <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      {brand}
+      <Box sx={{ flex: 1, overflowY: 'auto' }}>
+        <NavList onNavigate={() => setMobileOpen(false)} />
+      </Box>
+      <Box sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+        <Typography variant="caption" color="text.secondary">
+          Internal HR workspace
+        </Typography>
+      </Box>
+    </Box>
+  )
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-      <AppBar
-        position="sticky"
-        elevation={0}
-        color="inherit"
-        sx={{ borderBottom: '1px solid', borderColor: 'divider' }}
-      >
-        <Toolbar sx={{ gap: 2 }}>
-          {isMobile ? (
-            <IconButton edge="start" onClick={() => setOpen(true)} aria-label="Open menu">
-              <MenuIcon />
-            </IconButton>
-          ) : null}
-          <Typography
-            variant="h6"
-            component={RouterLink}
-            to="/"
+    <Box
+      sx={{
+        display: 'flex',
+        minHeight: { xs: '100dvh', md: '100vh' },
+        width: '100%',
+        overflowX: 'hidden',
+      }}
+    >
+      {isMobile ? (
+        <Drawer
+          open={mobileOpen}
+          onClose={() => setMobileOpen(false)}
+          ModalProps={{ keepMounted: true }}
+          sx={{
+            '& .MuiDrawer-paper': {
+              width: DRAWER_WIDTH,
+              borderRight: '1px solid',
+              borderColor: 'divider',
+              pt: 'env(safe-area-inset-top)',
+            },
+          }}
+        >
+          {drawer}
+        </Drawer>
+      ) : (
+        <Drawer
+          variant="permanent"
+          sx={{
+            width: DRAWER_WIDTH,
+            flexShrink: 0,
+            '& .MuiDrawer-paper': {
+              width: DRAWER_WIDTH,
+              boxSizing: 'border-box',
+              borderRight: '1px solid',
+              borderColor: 'divider',
+              bgcolor: 'rgba(255,255,255,0.92)',
+              backdropFilter: 'blur(12px)',
+            },
+          }}
+          open
+        >
+          {drawer}
+        </Drawer>
+      )}
+
+      <Box sx={{ flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <AppBar
+          position="sticky"
+          elevation={0}
+          color="inherit"
+          sx={{
+            bgcolor: 'rgba(255,255,255,0.88)',
+            backdropFilter: 'blur(12px)',
+            borderBottom: '1px solid',
+            borderColor: 'divider',
+            pt: 'env(safe-area-inset-top)',
+          }}
+        >
+          <Toolbar
             sx={{
-              textDecoration: 'none',
-              color: 'text.primary',
-              fontWeight: 700,
-              flexGrow: { xs: 1, md: 0 },
-              mr: { md: 3 },
+              gap: 1,
+              minHeight: { xs: 56, sm: 64 },
+              px: { xs: 1.5, sm: 2 },
             }}
           >
-            CompasHR
-          </Typography>
-          {!isMobile ? <Box sx={{ flexGrow: 1 }}>{navItems}</Box> : <Box sx={{ flexGrow: 1 }} />}
-          <Button
-            component={RouterLink}
-            to="/employees/new"
-            variant="contained"
-            size="small"
-            sx={{ textTransform: 'none', fontWeight: 600 }}
-          >
-            Add employee
-          </Button>
-        </Toolbar>
-      </AppBar>
+            {isMobile ? (
+              <IconButton edge="start" onClick={() => setMobileOpen(true)} aria-label="Open menu">
+                <MenuIcon />
+              </IconButton>
+            ) : null}
+            <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+              {isMobile ? (
+                <Typography sx={{ fontWeight: 700 }} noWrap>
+                  CompasHR
+                </Typography>
+              ) : (
+                <Typography variant="body2" color="text.secondary" noWrap>
+                  Compensation clarity for HR teams
+                </Typography>
+              )}
+            </Box>
+            {isPhone ? (
+              <IconButton
+                component={RouterLink}
+                to="/employees/new"
+                color="primary"
+                aria-label="Add employee"
+                sx={{
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
+                  '&:hover': { bgcolor: 'primary.dark' },
+                }}
+              >
+                <AddIcon />
+              </IconButton>
+            ) : (
+              <Button
+                component={RouterLink}
+                to="/employees/new"
+                variant="contained"
+                startIcon={<AddIcon />}
+                size="small"
+              >
+                Add employee
+              </Button>
+            )}
+          </Toolbar>
+        </AppBar>
 
-      <Drawer open={open} onClose={() => setOpen(false)}>
-        <Box sx={{ width: 260, pt: 1 }}>
-          {navItems}
+        <Box
+          component="main"
+          sx={{
+            flexGrow: 1,
+            px: { xs: 1.5, sm: 2.5, md: 3.5 },
+            py: { xs: 2, sm: 2.5, md: 3.5 },
+            pb: { xs: 'calc(16px + env(safe-area-inset-bottom))', md: 3.5 },
+            maxWidth: 1400,
+            width: '100%',
+            mx: 'auto',
+            overflowX: 'hidden',
+          }}
+        >
+          <Outlet />
         </Box>
-      </Drawer>
-
-      <Container maxWidth="xl" sx={{ py: { xs: 2.5, md: 4 } }}>
-        <Outlet />
-      </Container>
+      </Box>
     </Box>
   )
 }

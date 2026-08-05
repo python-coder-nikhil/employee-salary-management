@@ -8,8 +8,10 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
+import SendRoundedIcon from '@mui/icons-material/SendRounded'
 import { useMutation } from '@tanstack/react-query'
 import { askQuestion } from '../services/employees'
+import PageHeader from '../components/PageHeader'
 import { ErrorState } from '../components/LoadingState'
 
 const EXAMPLES = [
@@ -34,18 +36,22 @@ export default function AskPage() {
   }
 
   return (
-    <Box sx={{ maxWidth: 860 }}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }} gutterBottom>
-        Ask HR Questions
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 3 }}>
-        Ask compensation questions in plain English. Answers are powered by rule-based parsing
-        against live analytics — no external AI API required.
-      </Typography>
+    <Box sx={{ maxWidth: 880 }}>
+      <PageHeader
+        title="Ask HR Questions"
+        subtitle="Ask compensation questions in plain English. Answers use rule-based parsing against live analytics — no external AI API."
+      />
 
       <Paper
         elevation={0}
-        sx={{ p: 2.5, border: '1px solid', borderColor: 'divider', borderRadius: 2, mb: 2 }}
+        sx={{
+          p: 2.5,
+          border: '1px solid',
+          borderColor: 'divider',
+          borderRadius: 2.5,
+          mb: 2,
+          bgcolor: 'rgba(255,255,255,0.92)',
+        }}
       >
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
           <TextField
@@ -62,13 +68,17 @@ export default function AskPage() {
             variant="contained"
             onClick={() => submit()}
             disabled={mutation.isPending || !question.trim()}
-            sx={{ minWidth: 120, textTransform: 'none' }}
+            endIcon={<SendRoundedIcon />}
+            sx={{ minWidth: { sm: 120 }, width: { xs: '100%', sm: 'auto' }, flexShrink: 0 }}
           >
             {mutation.isPending ? 'Asking…' : 'Ask'}
           </Button>
         </Stack>
 
-        <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 2, flexWrap: 'wrap' }}>
+        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2, mb: 1 }}>
+          Try an example
+        </Typography>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {EXAMPLES.map((example) => (
             <Chip
               key={example}
@@ -76,6 +86,7 @@ export default function AskPage() {
               onClick={() => submit(example)}
               variant="outlined"
               clickable
+              sx={{ borderRadius: 2 }}
             />
           ))}
         </Stack>
@@ -86,20 +97,28 @@ export default function AskPage() {
       {mutation.data ? (
         <Paper
           elevation={0}
-          sx={{ p: 3, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}
+          sx={{
+            p: 3,
+            border: '1px solid',
+            borderColor: 'divider',
+            borderRadius: 2.5,
+            bgcolor: 'rgba(255,255,255,0.95)',
+          }}
           data-testid="ask-answer"
         >
-          <Typography variant="overline" color="text.secondary">
-            Intent: {mutation.data.intent}
-          </Typography>
+          <Chip
+            size="small"
+            label={`Intent: ${mutation.data.intent}`}
+            sx={{ mb: 1.5, bgcolor: 'rgba(13, 148, 136, 0.12)', color: 'primary.dark' }}
+          />
           <Typography
             component="pre"
             sx={{
               whiteSpace: 'pre-wrap',
               fontFamily: 'inherit',
               m: 0,
-              mt: 1,
-              lineHeight: 1.6,
+              lineHeight: 1.7,
+              fontSize: '0.98rem',
             }}
           >
             {mutation.data.answer}

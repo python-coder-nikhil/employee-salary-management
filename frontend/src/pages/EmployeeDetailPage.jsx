@@ -8,6 +8,7 @@ import {
   Typography,
 } from '@mui/material'
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom'
+import PageHeader from '../components/PageHeader'
 import LoadingState, { ErrorState } from '../components/LoadingState'
 import { useDeleteEmployee, useEmployee } from '../hooks/useEmployees'
 import { formatSalary, fullName } from '../utils/format'
@@ -15,10 +16,10 @@ import { formatSalary, fullName } from '../utils/format'
 function Field({ label, value }) {
   return (
     <Box>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 500 }}>
         {label}
       </Typography>
-      <Typography sx={{ fontWeight: 500 }}>{value || '—'}</Typography>
+      <Typography sx={{ fontWeight: 600, mt: 0.25 }}>{value || '—'}</Typography>
     </Box>
   )
 }
@@ -40,35 +41,36 @@ export default function EmployeeDetailPage() {
 
   return (
     <Box>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        justifyContent="space-between"
-        alignItems={{ sm: 'flex-start' }}
-        sx={{ gap: 2, mb: 3 }}
-      >
-        <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700 }}>
-            {fullName(data)}
-          </Typography>
-          <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1, flexWrap: 'wrap' }}>
-            <Chip label={data.employee_id} size="small" />
-            <Chip label={data.department} size="small" variant="outlined" />
-            <Chip label={data.country} size="small" variant="outlined" />
+      <PageHeader
+        title={fullName(data)}
+        subtitle={`${data.designation} · ${data.department}`}
+        action={
+          <Stack direction="row" spacing={1}>
+            <Button component={RouterLink} to={`/employees/${id}/edit`} variant="outlined">
+              Edit
+            </Button>
+            <Button color="error" variant="contained" onClick={handleDelete}>
+              Delete
+            </Button>
           </Stack>
-        </Box>
-        <Stack direction="row" spacing={1}>
-          <Button component={RouterLink} to={`/employees/${id}/edit`} variant="outlined">
-            Edit
-          </Button>
-          <Button color="error" variant="contained" onClick={handleDelete}>
-            Delete
-          </Button>
-        </Stack>
+        }
+      />
+
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mb: 2.5 }}>
+        <Chip label={data.employee_id} size="small" color="primary" variant="outlined" />
+        <Chip label={data.country} size="small" variant="outlined" />
+        <Chip label={data.currency} size="small" variant="outlined" />
       </Stack>
 
       <Paper
         elevation={0}
-        sx={{ p: 3, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}
+        sx={{
+          p: 3,
+          border: '1px solid',
+          borderColor: 'divider',
+          borderRadius: 2.5,
+          bgcolor: 'rgba(255,255,255,0.92)',
+        }}
       >
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -87,7 +89,7 @@ export default function EmployeeDetailPage() {
             <Field label="Joining date" value={data.joining_date} />
           </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-            <Field label="Country" value={data.country} />
+            <Field label="Department" value={data.department} />
           </Grid>
         </Grid>
       </Paper>
