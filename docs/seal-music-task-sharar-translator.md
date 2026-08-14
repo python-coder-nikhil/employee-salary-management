@@ -1,4 +1,4 @@
-# Project SEAL — Music task (READY TO SUBMIT)
+# Project SEAL. Music task (READY TO SUBMIT)
 
 ChatGPT failed this exact prompt on 14 Aug 2026. Wrong string: Rao Saheb Abraham Pandither of Tanjore. Do not change the prompt wording.
 
